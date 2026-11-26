@@ -129,9 +129,14 @@ void PropertySet::addBlock(std::string const& name, DataStructureBlock* property
 }
 void PropertySet::clearBlock(std::string const& name, bool deleteBlock) {
     if (_data.count(name) > 0) {
-        DataStructureBlock* block = _data[name];
         notifyClear(name);
-        if (deleteBlock) {
+        if(_data.count(name) <= 0) {
+            //a callback in notify clear may have acted to erase the data in certain cases, just need to return
+            return;
+        }
+        DataStructureBlock* block = _data[name];
+        _data.erase(name);
+        if (deleteBlock and block != nullptr) {
             if (_unmanagedBlocks.count(block) == 0 and ! block->isExternallyManaged()) {
                 delete block; //delete block, but only if we are managing it
             }
