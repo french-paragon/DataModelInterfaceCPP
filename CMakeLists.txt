@@ -46,8 +46,8 @@ get_target_property(LIB_SRC datamodelinterface SOURCES)
 
 foreach(FILE IN LISTS LIB_SRC)
 	    if(FILE MATCHES "^((.*)/)?([^/]+)\\.h$")
-			message("Configuring file ${FILE} for installation in ${CMAKE_INSTALL_INCLUDEDIR}/${CMAKE_MATCH_2}")
-			install(FILES ${FILE} DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${CMAKE_MATCH_2})
+                        message("Configuring file ${FILE} for installation in ${CMAKE_INSTALL_INCLUDEDIR}/${LIB_NAME}/${CMAKE_MATCH_2}")
+                        install(FILES ${FILE} DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${LIB_NAME}/${CMAKE_MATCH_2})
 		endif()
 endforeach()
 
