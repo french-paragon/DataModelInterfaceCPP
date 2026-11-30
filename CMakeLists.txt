@@ -21,7 +21,7 @@ include(GNUInstallDirs)
 set(CMAKE_INSTALL_BINDIR ${CMAKE_INSTALL_BINDIR})
 set(CMAKE_INSTALL_CMAKEDIR ${CMAKE_INSTALL_LIBDIR})
 set(CMAKE_INSTALL_LIBDIR ${CMAKE_INSTALL_LIBDIR}/${LIB_NAME})
-set(CMAKE_INSTALL_INCLUDEDIR ${CMAKE_INSTALL_INCLUDEDIR}/${LIB_NAME})
+set(CMAKE_INSTALL_INCLUDEDIR ${CMAKE_INSTALL_INCLUDEDIR})
 
 #make the status optional header available when built as a module
 include_directories(${CMAKE_CURRENT_SOURCE_DIR})
@@ -37,7 +37,7 @@ target_sources(datamodelinterface PRIVATE
 
 target_include_directories(
           datamodelinterface
-	  INTERFACE
+          INTERFACE
 	  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/>
 	  $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/>
 )
